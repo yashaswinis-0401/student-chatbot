@@ -1,0 +1,14 @@
+text,intent
+hello,greeting
+hi,greeting
+hey,greeting
+how can i apply for admission,admission
+what is the admission process,admission
+what courses are available,courses
+tell me about programs,courses
+what is the fee structure,fees
+how much are the fees,fees
+do you provide internships,internship
+is internship available,internship
+what about placements,placement
+which companies visit for placements,placement

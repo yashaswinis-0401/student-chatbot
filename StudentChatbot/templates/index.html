@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student AI Chatbot</title>
+</head>
+
+<body>
+
+<h2>🎓 Student Query Chatbot</h2>
+
+<input type="text" id="userInput" placeholder="Ask your question...">
+<button onclick="sendMessage()">Send</button>
+
+<div id="chatbox"></div>
+
+<script>
+function sendMessage() {
+
+    let input = document.getElementById("userInput").value;
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({message: input})
+    })
+
+    .then(res => res.json())
+    .then(data => {
+        let chat = document.getElementById("chatbox");
+
+        chat.innerHTML += "<p><b>You:</b> " + input + "</p>";
+        chat.innerHTML += "<p><b>Bot:</b> " + data.reply + "</p>";
+    });
+
+    document.getElementById("userInput").value = "";
+}
+</script>
+
+</body>
+</html>
